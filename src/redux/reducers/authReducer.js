@@ -1,0 +1,23 @@
+const initialState = {
+  login: false,
+  register: false,
+};
+
+const authReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case "TOGGLE_LOGIN":
+      return {
+        login: true,
+        register: false,
+      };
+    case "TOGGLE_REGISTER":
+      return {
+        login: false,
+        register: true,
+      };
+    default:
+      return state;
+  }
+};
+
+export default authReducer;

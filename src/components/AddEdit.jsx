@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { addProduct } from '../redux/actions/productActions';
+import { toast } from 'react-toastify';
 
 const AddEdit = () => {
   const dispatch = useDispatch();
@@ -30,6 +31,8 @@ const AddEdit = () => {
     if (product.name && product.price > 0 && product.description && product.imageUrl) {
       dispatch(addProduct(product));
       navigate('/products');
+    } else {
+      toast.error('Please fill in all fields correctly.');
     }
   };
 

@@ -38,3 +38,29 @@ export const deleteProduct = (productId) => {
     }
     };
 };
+
+export const fetchProductById = (productId) => {
+  return async (dispatch) => {
+    try {
+      const response = await axios.get(`/api/products/${productId}`);
+      dispatch({
+        type: "FETCH_PRODUCT_SUCCESS",
+        payload: response.data.product,
+      });
+    } catch (error) {
+      dispatch({ type: "FETCH_PRODUCT_FAILURE", payload: error.message });
+    }
+  };
+};
+
+export const updateProduct = (productId, updatedData) => {
+  return async (dispatch) => {
+    try {
+      const response = await axios.put(`/api/products/update/${productId}`, updatedData);
+      toast.success(response.data.message);
+      dispatch(fetchProducts());
+    } catch (error) {
+      console.error("Error updating product:", error);
+    }
+  };
+};

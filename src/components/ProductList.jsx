@@ -4,8 +4,8 @@ import { fetchProducts } from "../redux/actions/productActions";
 import Product from "./Product";
 
 const ProductList = () => {
-  const products = useSelector((state) => state.products);
-  const loading = useSelector((state) => state.loading);
+  const products = useSelector((state) => state.productReducer.products);
+  const loading = useSelector((state) => state.productReducer.loading);
 
   const dispatch = useDispatch();
 
