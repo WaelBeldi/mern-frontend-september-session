@@ -1,6 +1,7 @@
 const initialState = {
   login: false,
   register: false,
+  user: null,
 };
 
 const authReducer = (state = initialState, action) => {
@@ -14,6 +15,16 @@ const authReducer = (state = initialState, action) => {
       return {
         login: false,
         register: true,
+      };
+    case "LOGIN_SUCCESS":
+      return {
+        ...state,
+        user: action.payload,
+      };
+    case "LOGOUT_SUCCESS":
+      return {
+        ...state,
+        user: null,
       };
     default:
       return state;
